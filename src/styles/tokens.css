@@ -1,0 +1,74 @@
+/* Design Tokens — DigitalEarn UI System */
+:root {
+  /* Brand Palette */
+  --de-navy-950: #051124;
+  --de-navy-900: #0b2142;
+  --de-navy-800: #13315c;
+  --de-navy-700: #1d4478;
+
+  --de-cobalt-600: #2558cc;
+  --de-cobalt-500: #3d6fd5;
+  --de-cobalt-400: #6691e5;
+  --de-cobalt-100: #e8f0fe;
+  --de-cobalt-50: #f2f6ff;
+
+  --de-mint-600: #0c8c6f;
+  --de-mint-500: #14ab89;
+  --de-mint-100: #e3f7f2;
+
+  --de-gold-500: #e8b92f;
+  --de-gold-300: #f6dc84;
+  --de-gold-100: #fdf5d8;
+
+  --de-violet-600: #5c43b8;
+  --de-violet-500: #7559d4;
+
+  /* Neutrals & Surfaces */
+  --de-canvas: #f7fafd;
+  --de-surface: #ffffff;
+  --de-surface-tint: #ebf5fb;
+  --de-surface-soft: #f0f6fb;
+  --de-border: #d8e4ee;
+  --de-border-strong: #bfd1e0;
+
+  --de-ink: #0f1f38;
+  --de-ink-secondary: #374a66;
+  --de-ink-muted: #52647d;
+  --de-ink-subtle: #64768f;
+  --de-ink-on-dark: #dce6f4;
+  --de-ink-on-dark-muted: #a6b9d3;
+
+  /* Semantic */
+  --de-danger: #c62828;
+  --de-danger-bg: #fdeaea;
+  --de-success: #0c8c6f;
+  --de-success-bg: #e3f7f2;
+
+  /* Typography */
+  --de-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --de-font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  /* Radii */
+  --de-radius-sm: 10px;
+  --de-radius-md: 14px;
+  --de-radius-lg: 20px;
+  --de-radius-xl: 26px;
+  --de-radius-full: 999px;
+
+  /* Shadows */
+  --de-shadow-xs: 0 1px 2px rgba(11, 33, 66, 0.05);
+  --de-shadow-sm: 0 6px 18px rgba(11, 33, 66, 0.06);
+  --de-shadow-md: 0 14px 36px rgba(11, 33, 66, 0.08);
+  --de-shadow-lg: 0 26px 64px rgba(11, 33, 66, 0.14);
+  --de-shadow-cobalt: 0 10px 26px rgba(37, 88, 204, 0.28);
+
+  /* Layout */
+  --de-container: 1240px;
+  --de-gutter: clamp(1rem, 3vw, 1.5rem);
+  --de-section-pad: clamp(3.5rem, 6.5vw, 5.25rem);
+
+  /* Motion */
+  --de-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --de-duration-fast: 160ms;
+  --de-duration-med: 280ms;
+}
