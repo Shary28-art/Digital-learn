@@ -21,9 +21,9 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
   const [goal, setGoal] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
-  const showPhoneField = subject === 'Kids Training' || subject === 'Annual Pack';
+  const showPhoneField = ['Kids Training', 'Annual Pack', 'Global Internship'].includes(subject);
   const isKidsTraining = subject === 'Kids Training';
-  const showTrainingField = isKidsTraining || subject === 'Annual Pack';
+  const showTrainingField = showPhoneField;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -38,7 +38,7 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
     }
   }, [open]);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: { name?: string; email?: string } = {};
     if (name.trim().length < 2) {
@@ -56,8 +56,24 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
       return;
     }
 
+    try {
+      const res = await fetch('/api/enroll', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          subject, name, email, phone, goal, interestedProgram,
+          country: selectedCountry,
+        }),
+      });
+      if (!res.ok) throw new Error(`Save failed: ${res.status}`);
+    } catch (error) {
+      console.error(error);
+      alert('Form save nahi hua, dobara try karein.');
+      return;
+    }
+
     setSubmitted(true);
-    onSuccess(`Demo enrollment request received for ${subject}.`);
+    onSuccess(`Enrollment request received for ${subject}.`);
     setName('');
     setEmail('');
     setSelectedCountry('India');
