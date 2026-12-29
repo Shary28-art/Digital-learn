@@ -225,25 +225,47 @@ export function ContactPage({ onNotify }: ContactPageProps) {
                 <span className="bullet-dot">
                   <Globe size={14} aria-hidden="true" />
                 </span>
-                <span>digitalearn.info</span>
+                <a href="https://digitalearn.info" target="_blank" rel="noopener noreferrer">
+                  digitalearn.info
+                </a>
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
                   <MessageCircle size={14} aria-hidden="true" />
                 </span>
-                <span>WhatsApp / Phone &mdash; add final business number</span>
+                <a href="tel:+917678444327">+91 76784 44327</a>
+                <span aria-hidden="true"> | </span>
+                <a
+                  href="https://wa.me/917678444327"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
                   <Instagram size={14} aria-hidden="true" />
                 </span>
-                <span>Instagram: Digitalearn_official</span>
+                <a
+                  href="https://www.instagram.com/digitalearn_official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram: Digitalearn_official
+                </a>
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
                   <Linkedin size={14} aria-hidden="true" />
                 </span>
-                <span>LinkedIn &mdash; add final profile URL</span>
+                <a
+                  href="https://www.linkedin.com/company/digitalearn-soluion/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn: Digitalearn Solution
+                </a>
               </li>
             </ul>
           </div>

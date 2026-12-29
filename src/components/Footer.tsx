@@ -46,9 +46,28 @@ export function Footer() {
           <div>
             <h4>Connect</h4>
             <div className="footer-links">
-              <span>digitalearn.info</span>
+              <a href="https://digitalearn.info" target="_blank" rel="noopener noreferrer">
+                digitalearn.info
+              </a>
               <a href="mailto:hr@digitalearn.info">hr@digitalearn.info</a>
-              <span>Instagram: Digitalearn_official</span>
+              <a href="tel:+917678444327">+91 76784 44327</a>
+              <a href="https://wa.me/917678444327" target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              <a
+                href="https://www.instagram.com/digitalearn_official"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram: Digitalearn_official
+              </a>
+              <a
+                href="https://www.linkedin.com/company/digitalearn-soluion/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn: Digitalearn Solution
+              </a>
               <a href={routeHref('/contact')}>Contact &amp; Enrollment</a>
             </div>
           </div>
