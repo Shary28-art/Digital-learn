@@ -1,3 +1,4 @@
+import { MessageCircle } from 'lucide-react';
 import { routeHref } from '../utils/router';
 
 export function Footer() {
@@ -51,22 +52,28 @@ export function Footer() {
               </a>
               <a href="mailto:hr@digitalearn.info">hr@digitalearn.info</a>
               <a href="tel:+917678444327">+91 76784 44327</a>
-              <a href="https://wa.me/917678444327" target="_blank" rel="noopener noreferrer">
-                WhatsApp
+              <a
+                href="https://wa.me/917678444327"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open WhatsApp chat"
+                title="Open WhatsApp chat"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
               </a>
               <a
                 href="https://www.instagram.com/digitalearn_official"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Instagram: Digitalearn_official
+                Digitalearn_official
               </a>
               <a
                 href="https://www.linkedin.com/company/digitalearn-soluion/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                LinkedIn: Digitalearn Solution
+                Digitalearn Solution
               </a>
               <a href={routeHref('/contact')}>Contact &amp; Enrollment</a>
             </div>

@@ -231,17 +231,16 @@ export function ContactPage({ onNotify }: ContactPageProps) {
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
-                  <MessageCircle size={14} aria-hidden="true" />
+                  <a
+                    href="https://wa.me/917678444327"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open WhatsApp chat"
+                  >
+                    <MessageCircle size={14} aria-hidden="true" />
+                  </a>
                 </span>
                 <a href="tel:+917678444327">+91 76784 44327</a>
-                <span aria-hidden="true"> | </span>
-                <a
-                  href="https://wa.me/917678444327"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp
-                </a>
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
@@ -252,7 +251,7 @@ export function ContactPage({ onNotify }: ContactPageProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Instagram: Digitalearn_official
+                  Digitalearn_official
                 </a>
               </li>
               <li className="bullet-item">
@@ -264,7 +263,7 @@ export function ContactPage({ onNotify }: ContactPageProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  LinkedIn: Digitalearn Solution
+                  Digitalearn Solution
                 </a>
               </li>
             </ul>
