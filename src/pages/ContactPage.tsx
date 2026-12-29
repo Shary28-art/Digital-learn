@@ -2,12 +2,13 @@ import { useRef, useState } from 'react';
 import { ArrowRight, Globe, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { COUNTRY_CODES } from '../data/countryCodes';
+import { INTERNSHIP_DOMAINS } from '../data/siteData';
 
 interface ContactPageProps {
   onNotify: (message: string) => void;
 }
 
-const INTEREST_OPTIONS = [
+const TRAINING_OPTIONS = [
   'Technology Training',
   'Kids Training',
   'Annual Pack',
@@ -25,7 +26,10 @@ export function ContactPage({ onNotify }: ContactPageProps) {
   const [email, setEmail] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('India');
   const [phone, setPhone] = useState('');
-  const [interest, setInterest] = useState<string>(INTEREST_OPTIONS[0]);
+  const [trainingInterest, setTrainingInterest] = useState<string>(TRAINING_OPTIONS[0]);
+  const [domainInterest, setDomainInterest] = useState<string>(
+    INTERNSHIP_DOMAINS[0]?.title ?? '',
+  );
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
@@ -50,7 +54,9 @@ export function ContactPage({ onNotify }: ContactPageProps) {
 
     setErrors({});
     setSubmitted(true);
-    onNotify(`Demo inquiry submitted for ${interest}.`);
+    onNotify(
+      `Demo inquiry submitted for ${trainingInterest} in ${domainInterest}.`,
+    );
     setName('');
     setEmail('');
     setSelectedCountry('India');
@@ -167,16 +173,32 @@ export function ContactPage({ onNotify }: ContactPageProps) {
               </div>
 
               <div className="field">
-                <label htmlFor="contact-interest">Interested In</label>
+                <label htmlFor="contact-training">Interested Training</label>
                 <select
-                  id="contact-interest"
-                  name="interest"
-                  value={interest}
-                  onChange={(e) => setInterest(e.target.value)}
+                  id="contact-training"
+                  name="training"
+                  value={trainingInterest}
+                  onChange={(e) => setTrainingInterest(e.target.value)}
                 >
-                  {INTEREST_OPTIONS.map((opt) => (
+                  {TRAINING_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
                       {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="field">
+                <label htmlFor="contact-domain">Interested Domain</label>
+                <select
+                  id="contact-domain"
+                  name="domain"
+                  value={domainInterest}
+                  onChange={(e) => setDomainInterest(e.target.value)}
+                >
+                  {INTERNSHIP_DOMAINS.map((domain) => (
+                    <option key={domain.title} value={domain.title}>
+                      {domain.title}
                     </option>
                   ))}
                 </select>

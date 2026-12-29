@@ -11,7 +11,7 @@ export function Footer() {
                 DE
               </span>
               <span className="brand-text">
-                <strong>DigitalEarn</strong>
+                <strong>Digitalearn</strong>
                 <small>Learn &bull; Practice &bull; Build &bull; Grow</small>
               </span>
             </a>
