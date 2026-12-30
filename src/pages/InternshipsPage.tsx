@@ -53,7 +53,7 @@ const DOMAIN_META: readonly {
   },
 ];
 
-export function InternshipsPage({ onEnroll }: { onEnroll: (subject: string) => void }) {
+export function InternshipsPage() {
   const [phase, setPhase] = useState<RoadmapPhase>('all');
 
   const visibleSteps = INTERNSHIP_STEPS.filter((step) => {
@@ -99,13 +99,6 @@ export function InternshipsPage({ onEnroll }: { onEnroll: (subject: string) => v
             </div>
 
             <div className="studio-hero-actions">
-              <button
-                type="button"
-                className="btn studio-btn-gold"
-                onClick={() => onEnroll('Global Internship')}
-              >
-                Apply Now
-              </button>
               <button
                 type="button"
                 className="btn studio-btn-gold"

@@ -52,12 +52,12 @@ export function Navbar({ currentPage }: NavbarProps) {
 
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="container header-inner">
-          <a className="brand" href={routeHref('/home')} aria-label="DigitalEarn Home">
+          <a className="brand" href={routeHref('/home')} aria-label="Digitalearn Home">
             <span className="brand-mark" aria-hidden="true">
               DE
             </span>
             <span className="brand-text">
-              <strong>DigitalEarn</strong>
+              <strong>Digitalearn</strong>
               <small>Learn &bull; Practice &bull; Build &bull; Grow</small>
             </span>
           </a>

@@ -85,7 +85,7 @@ export function App() {
           />
         );
       case 'programs':
-        return <InternshipsPage onEnroll={(subject) => setEnrollSubject(subject)} />;
+        return <ProgramsPage onEnroll={(subject) => setEnrollSubject(subject)} />;
       case 'lms':
         return (
           <LmsPage

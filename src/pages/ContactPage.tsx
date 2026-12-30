@@ -2,12 +2,13 @@ import { useRef, useState } from 'react';
 import { ArrowRight, Globe, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { COUNTRY_CODES } from '../data/countryCodes';
+import { INTERNSHIP_DOMAINS } from '../data/siteData';
 
 interface ContactPageProps {
   onNotify: (message: string) => void;
 }
 
-const INTEREST_OPTIONS = [
+const PROGRAM_OPTIONS = [
   'Technology Training',
   'Kids Training',
   'Annual Pack',
@@ -16,6 +17,10 @@ const INTEREST_OPTIONS = [
   'Corporate Training',
   'Free LMS Courses',
 ] as const;
+const INTEREST_OPTIONS = [
+  ...PROGRAM_OPTIONS,
+  ...INTERNSHIP_DOMAINS.map((domain) => domain.title),
+];
 
 export function ContactPage({ onNotify }: ContactPageProps) {
   const nameRef = useRef<HTMLInputElement>(null);
@@ -25,7 +30,7 @@ export function ContactPage({ onNotify }: ContactPageProps) {
   const [email, setEmail] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('India');
   const [phone, setPhone] = useState('');
-  const [interest, setInterest] = useState<string>(INTEREST_OPTIONS[0]);
+  const [interest, setInterest] = useState<string>(PROGRAM_OPTIONS[0]);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
@@ -167,7 +172,7 @@ export function ContactPage({ onNotify }: ContactPageProps) {
               </div>
 
               <div className="field">
-                <label htmlFor="contact-interest">Interested In</label>
+                <label htmlFor="contact-interest">Interested Program/Domain</label>
                 <select
                   id="contact-interest"
                   name="interest"
@@ -220,25 +225,46 @@ export function ContactPage({ onNotify }: ContactPageProps) {
                 <span className="bullet-dot">
                   <Globe size={14} aria-hidden="true" />
                 </span>
-                <span>digitalearn.info</span>
+                <a href="https://digitalearn.info" target="_blank" rel="noopener noreferrer">
+                  digitalearn.info
+                </a>
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
-                  <MessageCircle size={14} aria-hidden="true" />
+                  <a
+                    href="https://wa.me/917678444327"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open WhatsApp chat"
+                  >
+                    <MessageCircle size={14} aria-hidden="true" />
+                  </a>
                 </span>
-                <span>WhatsApp / Phone &mdash; add final business number</span>
+                <a href="tel:+917678444327">+91 76784 44327</a>
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
                   <Instagram size={14} aria-hidden="true" />
                 </span>
-                <span>Instagram: Digitalearn_official</span>
+                <a
+                  href="https://www.instagram.com/digitalearn_official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Digitalearn_official
+                </a>
               </li>
               <li className="bullet-item">
                 <span className="bullet-dot">
                   <Linkedin size={14} aria-hidden="true" />
                 </span>
-                <span>LinkedIn &mdash; add final profile URL</span>
+                <a
+                  href="https://www.linkedin.com/company/digitalearn-soluion/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Digitalearn Solution
+                </a>
               </li>
             </ul>
           </div>
