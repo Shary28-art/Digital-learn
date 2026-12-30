@@ -9,7 +9,6 @@ interface ContactPageProps {
 }
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000';
-
 const PROGRAM_OPTIONS = [
   'Technology Training',
   'Kids Training',
@@ -19,7 +18,6 @@ const PROGRAM_OPTIONS = [
   'Corporate Training',
   'Free LMS Courses',
 ] as const;
-
 const INTEREST_OPTIONS = [
   ...PROGRAM_OPTIONS,
   ...INTERNSHIP_DOMAINS.map((domain) => domain.title),
@@ -34,13 +32,13 @@ export function ContactPage({ onNotify }: ContactPageProps) {
   const [selectedCountry, setSelectedCountry] = useState('India');
   const [phone, setPhone] = useState('');
   const [interest, setInterest] = useState<string>(() => {
-  const requestedProgram = new URLSearchParams(window.location.search).get('program');
+    const requestedProgram = new URLSearchParams(window.location.search).get('program');
 
-  return (
-    INTEREST_OPTIONS.find((option) => option === requestedProgram) ??
-    PROGRAM_OPTIONS[0]
-  );
-});
+    return (
+      INTEREST_OPTIONS.find((option) => option === requestedProgram) ??
+      PROGRAM_OPTIONS[0]
+    );
+  });
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);

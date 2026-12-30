@@ -14,6 +14,10 @@ import { AppIcon } from '../components/Icon';
 import { INTERNSHIP_DOMAINS, INTERNSHIP_STEPS } from '../data/siteData';
 import { navigateTo, routeHref } from '../utils/router';
 
+interface InternshipsPageProps {
+  onEnroll: (subject: string) => void;
+}
+
 type RoadmapPhase = 'all' | 'phase1' | 'phase2';
 
 const DOMAIN_META: readonly {
@@ -53,7 +57,7 @@ const DOMAIN_META: readonly {
   },
 ];
 
-export function InternshipsPage({ onEnroll }: { onEnroll: (subject: string) => void }) {
+export function InternshipsPage({ onEnroll }: InternshipsPageProps) {
   const [phase, setPhase] = useState<RoadmapPhase>('all');
 
   const visibleSteps = INTERNSHIP_STEPS.filter((step) => {
@@ -99,13 +103,6 @@ export function InternshipsPage({ onEnroll }: { onEnroll: (subject: string) => v
             </div>
 
             <div className="studio-hero-actions">
-              <button
-                type="button"
-                className="btn studio-btn-gold"
-                onClick={() => onEnroll('Global Internship')}
-              >
-                Apply Now
-              </button>
               <button
                 type="button"
                 className="btn studio-btn-gold"
@@ -239,7 +236,13 @@ export function InternshipsPage({ onEnroll }: { onEnroll: (subject: string) => v
                   </div>
 
                   <div className="intern-card-foot">
-                    <span>Hands-on Track</span>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => onEnroll(domain.title)}
+                    >
+                      Enroll Now
+                    </button>
                     <a href={routeHref('/courses')}>
                       <span>Explore track</span>
                       <ArrowRight size={14} aria-hidden="true" />

@@ -11,7 +11,7 @@ export function Footer() {
                 DE
               </span>
               <span className="brand-text">
-                <strong>DigitalEarn</strong>
+                <strong>Digitalearn</strong>
                 <small>Learn &bull; Practice &bull; Build &bull; Grow</small>
               </span>
             </a>
@@ -46,9 +46,25 @@ export function Footer() {
           <div>
             <h4>Connect</h4>
             <div className="footer-links">
-              <span>digitalearn.info</span>
+              <a href="https://digitalearn.info" target="_blank" rel="noopener noreferrer">
+                digitalearn.info
+              </a>
               <a href="mailto:hr@digitalearn.info">hr@digitalearn.info</a>
-              <span>Instagram: Digitalearn_official</span>
+              <a href="tel:+917678444327">+91 76784 44327</a>
+              <a
+                href="https://www.instagram.com/digitalearn_official"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Digitalearn_official
+              </a>
+              <a
+                href="https://www.linkedin.com/company/digitalearn-soluion/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Digitalearn Solution
+              </a>
               <a href={routeHref('/contact')}>Contact &amp; Enrollment</a>
             </div>
           </div>
