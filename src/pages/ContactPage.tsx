@@ -207,7 +207,7 @@ export function ContactPage({ onNotify }: ContactPageProps) {
 
           <div className="detail-card">
             <div className="eyebrow">Connect With Us</div>
-            <h2>DigitalEarn Solution</h2>
+            <h2>Digitalearn Solution</h2>
             <p>
               For students &amp; professionals: explore practical technology learning, internships
               and career support.
