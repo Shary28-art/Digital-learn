@@ -16,6 +16,8 @@ import { BlogCard } from '../components/BlogCard';
 import { BLOGS } from '../data/siteData';
 import { routeHref } from '../utils/router';
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000';
+
 interface BlogPageProps {
   onNotify: (message: string) => void;
 }
@@ -37,6 +39,7 @@ export function BlogPage({ onNotify }: BlogPageProps) {
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -58,16 +61,48 @@ export function BlogPage({ onNotify }: BlogPageProps) {
   const featuredPost = showFeatured ? visiblePosts[0] : null;
   const gridPosts = showFeatured ? visiblePosts.slice(1) : visiblePosts;
 
-  function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setEmailError('Enter a valid email address to subscribe.');
       return;
     }
+
     setEmailError(null);
-    setSubscribed(true);
-    setEmail('');
-    onNotify('Subscribed to the DigitalEarn demo newsletter.');
+    setSubscribing(true);
+
+    try {
+      const response = await fetch(`${API_URL}/api/newsletter/subscribe`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email: cleanEmail,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Subscription failed.');
+      }
+
+      setSubscribed(true);
+      setEmail('');
+      onNotify('Successfully subscribed to our newsletter!');
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Something went wrong.';
+
+      setEmailError(message);
+    } finally {
+      setSubscribing(false);
+    }
   }
 
   function clearFilters() {
@@ -257,8 +292,12 @@ export function BlogPage({ onNotify }: BlogPageProps) {
                       </span>
                     )}
                   </div>
-                  <button type="submit" className="btn studio-btn-gold btn-full">
-                    <span>Join Newsletter</span>
+                  <button
+                    type="submit"
+                    className="btn studio-btn-gold btn-full"
+                    disabled={subscribing}
+                  >
+                    <span>{subscribing ? 'Subscribing...' : 'Join Newsletter'}</span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </button>
                 </form>

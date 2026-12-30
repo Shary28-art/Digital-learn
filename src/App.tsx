@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { Toast } from './components/Toast';
 import { AboutPage } from './pages/AboutPage';
+import { AdminPage } from './pages/AdminPage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { CareerPage } from './pages/CareerPage';
@@ -17,10 +18,9 @@ import { LmsPage } from './pages/LmsPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProgramsPage } from './pages/ProgramsPage';
-import { AdminPage } from './pages/AdminPage';
 import { SuperAdminPage } from './pages/SuperAdminPage';
-import { getDemoSessionRole } from './utils/demoAuth';
 import type { FreeCourse, RouteMatch } from './types';
+import { getDemoSessionRole } from './utils/demoAuth';
 import { navigateTo, parseHashRoute } from './utils/router';
 
 export function App() {
@@ -31,11 +31,15 @@ export function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
+  const isDashboard = route.page === 'admin' || route.page === 'superadmin';
+
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
+
     if (toastTimerRef.current !== null) {
       window.clearTimeout(toastTimerRef.current);
     }
+
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
       toastTimerRef.current = null;
@@ -47,9 +51,12 @@ export function App() {
       setRoute(parseHashRoute(window.location.hash));
       window.scrollTo({ top: 0 });
     };
+
     window.addEventListener('hashchange', onHashChange);
+
     return () => {
       window.removeEventListener('hashchange', onHashChange);
+
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }
@@ -58,6 +65,7 @@ export function App() {
 
   useEffect(() => {
     const role = getDemoSessionRole();
+
     if (
       (route.page === 'admin' && role !== 'admin') ||
       (route.page === 'superadmin' && role !== 'super-admin')
@@ -85,7 +93,7 @@ export function App() {
           />
         );
       case 'programs':
-        return <InternshipsPage onEnroll={(subject) => setEnrollSubject(subject)} />;
+        return <ProgramsPage onEnroll={(subject) => setEnrollSubject(subject)} />;
       case 'lms':
         return (
           <LmsPage
@@ -94,7 +102,7 @@ export function App() {
           />
         );
       case 'internships':
-        return <InternshipsPage />;
+          return <InternshipsPage onEnroll={(subject) => setEnrollSubject(subject)} />;
       case 'career':
         return <CareerPage />;
       case 'blog':
@@ -129,11 +137,10 @@ export function App() {
       <a className="visually-hidden" href="#main-content">
         Skip to main content
       </a>
-      {route.page !== 'superadmin' && route.page !== 'admin' && (
-        <Navbar currentPage={route.page} />
-      )}
+
+      {!isDashboard && <Navbar currentPage={route.page} />}
       <main id="main-content">{renderPage()}</main>
-      {route.page !== 'superadmin' && route.page !== 'admin' && <Footer />}
+      {!isDashboard && <Footer />}
 
       <EnrollDialog
         open={enrollSubject !== null}
@@ -141,10 +148,7 @@ export function App() {
         onClose={() => setEnrollSubject(null)}
         onSuccess={showToast}
       />
-      <CoursePlayerDialog
-        course={playerCourse}
-        onClose={() => setPlayerCourse(null)}
-      />
+      <CoursePlayerDialog course={playerCourse} onClose={() => setPlayerCourse(null)} />
       <Toast message={toastMessage} />
     </>
   );

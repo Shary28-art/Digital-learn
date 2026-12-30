@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\NewsletterController;
 use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -8,6 +10,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// Enrollment API
 Route::post('/enroll', function (Request $request) {
     $data = $request->validate([
         'subject' => 'required|string|max:100',
@@ -19,7 +22,19 @@ Route::post('/enroll', function (Request $request) {
         'goal' => 'nullable|string|max:1000',
     ]);
 
-    Enrollment::create($data);
+    $enrollment = Enrollment::create($data);
 
-    return response()->json(['ok' => true], 201);
+    return response()->json([
+        'ok' => true,
+        'message' => 'Enrollment submitted successfully.',
+        'enrollment_id' => $enrollment->id,
+    ], 201);
 })->middleware('throttle:10,1');
+
+// Contact and Career Support API
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:10,1');
+
+// Newsletter API
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])
+    ->middleware('throttle:10,1');
