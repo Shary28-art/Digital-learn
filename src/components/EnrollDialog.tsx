@@ -3,6 +3,8 @@ import { CheckCircle2, X } from 'lucide-react';
 import { COUNTRY_CODES } from '../data/countryCodes';
 import { COURSES } from '../data/siteData';
 
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000';
+
 interface EnrollDialogProps {
   open: boolean;
   subject: string;
@@ -13,6 +15,8 @@ interface EnrollDialogProps {
 export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('India');
@@ -20,10 +24,13 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
   const [interestedProgram, setInterestedProgram] = useState('');
   const [goal, setGoal] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [apiError, setApiError] = useState('');
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
-  const showPhoneField = subject === 'Kids Training' || subject === 'Annual Pack';
+
   const isKidsTraining = subject === 'Kids Training';
-  const showTrainingField = isKidsTraining || subject === 'Annual Pack';
+  const showPhoneField = isKidsTraining || subject === 'Annual Pack';
+  const showTrainingField = showPhoneField;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -32,52 +39,89 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
     if (open && !dialog.open) {
       setSubmitted(false);
       setErrors({});
+      setApiError('');
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
     }
   }, [open]);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
+
     const nextErrors: { name?: string; email?: string } = {};
+
     if (name.trim().length < 2) {
       nextErrors.name = 'Please enter your full name (at least 2 characters).';
     }
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
     }
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
-      if (nextErrors.name) {
-        nameRef.current?.focus();
-      }
+
+      if (nextErrors.name) nameRef.current?.focus();
+      else emailRef.current?.focus();
+
       return;
     }
 
-    setSubmitted(true);
-    onSuccess(`Demo enrollment request received for ${subject}.`);
-    setName('');
-    setEmail('');
-    setSelectedCountry('India');
-    setPhone('');
-    setInterestedProgram('');
-    setGoal('');
+    setErrors({});
+    setApiError('');
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(`${API_URL}/api/enroll`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          subject,
+          name: name.trim(),
+          email: email.trim(),
+          country: selectedCountry,
+          phone: showPhoneField ? phone.trim() : '',
+          interestedProgram: showTrainingField ? interestedProgram : '',
+          goal: goal.trim(),
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(result?.message || 'Form save nahi hua, dobara try karein.');
+      }
+
+      setSubmitted(true);
+      onSuccess(`Enrollment request received for ${subject}.`);
+
+      setName('');
+      setEmail('');
+      setSelectedCountry('India');
+      setPhone('');
+      setInterestedProgram('');
+      setGoal('');
+    } catch (error) {
+      console.error('Enrollment API error:', error);
+      setApiError(
+        error instanceof Error ? error.message : 'Form save nahi hua, dobara try karein.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
     <dialog
       ref={dialogRef}
-      className="de-dialog"
+      className="dialog"
       aria-labelledby="enroll-dialog-title"
-      onCancel={(e) => {
-        e.preventDefault();
-        onClose();
-      }}
-      onClick={(e) => {
-        if (e.target === dialogRef.current) onClose();
-      }}
+      onClose={onClose}
     >
       <div className="dialog-head">
         <div>
@@ -112,8 +156,8 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
                 color: 'var(--de-ink-muted)',
               }}
             >
-              This is a prototype enrollment flow. In production, our team will reach out with
-              schedule and onboarding details for <strong>{subject}</strong>.
+              Our team will reach out with schedule and onboarding details for{' '}
+              <strong>{subject}</strong>.
             </p>
             <button
               type="button"
@@ -125,10 +169,21 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
             </button>
           </div>
         ) : (
-          <form className="form-stack" style={{ marginBlockStart: 0 }} onSubmit={handleSubmit} noValidate>
+          <form
+            className="form-stack"
+            style={{ marginBlockStart: 0 }}
+            onSubmit={handleSubmit}
+            noValidate
+          >
             <p style={{ fontSize: '0.88rem', color: 'var(--de-ink-muted)' }}>
-              Share your details to reserve a demo enrollment seat for <strong>{subject}</strong>.
+              Share your details to reserve an enrollment seat for <strong>{subject}</strong>.
             </p>
+
+            {apiError && (
+              <div className="field-error" role="alert">
+                {apiError}
+              </div>
+            )}
 
             <div className="field">
               <label htmlFor="enroll-name">
@@ -140,6 +195,7 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
                 name="name"
                 type="text"
                 autoComplete="name"
+                maxLength={100}
                 required
                 value={name}
                 aria-invalid={errors.name ? 'true' : undefined}
@@ -161,6 +217,7 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
                 Email address <span aria-hidden="true">*</span>
               </label>
               <input
+                ref={emailRef}
                 id="enroll-email"
                 name="email"
                 type="email"
@@ -168,6 +225,7 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
+                maxLength={150}
                 required
                 value={email}
                 aria-invalid={errors.email ? 'true' : undefined}
@@ -207,6 +265,7 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
                     type="tel"
                     autoComplete="tel-national"
                     inputMode="tel"
+                    maxLength={20}
                     placeholder="Your mobile number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -244,6 +303,7 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
               <textarea
                 id="enroll-goal"
                 name="goal"
+                maxLength={1000}
                 placeholder="Tell us what you want to build or achieve"
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
@@ -254,8 +314,8 @@ export function EnrollDialog({ open, subject, onClose, onSuccess }: EnrollDialog
               <button type="button" className="btn btn-outline" onClick={onClose}>
                 Cancel
               </button>
-              <button type="submit" className="btn btn-primary">
-                Confirm Interest &rarr;
+              <button type="submit" className="btn btn-primary" disabled={submitting}>
+                {submitting ? 'Submitting...' : <>Confirm Interest &rarr;</>}
               </button>
             </div>
           </form>
