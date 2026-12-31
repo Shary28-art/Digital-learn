@@ -51,6 +51,11 @@ const DOMAIN_META: readonly {
     tag: 'Growth Track',
     chips: ['Campaigns', 'Content', 'Reporting'],
   },
+  {
+    theme: 'violet',
+    tag: 'Governance & Risk',
+    chips: ['Risk Assessments', 'Compliance', 'Audit Evidence'],
+  },
 ];
 
 export function InternshipsPage() {
@@ -147,7 +152,7 @@ export function InternshipsPage() {
                 <Layers size={22} aria-hidden="true" />
               </div>
               <div>
-                <strong>06+</strong>
+                <strong>07+</strong>
                 <span>Active Domains</span>
                 <small>Tech &amp; digital tracks</small>
               </div>
@@ -199,7 +204,8 @@ export function InternshipsPage() {
             </div>
             <p className="section-desc">
               Pick a domain aligned with your target career path and build practical project
-              evidence across cybersecurity, cloud, data, AI/ML, software, and digital marketing.
+              evidence across cybersecurity, cloud, data, AI/ML, software, digital marketing, and
+              GRC.
             </p>
           </div>
 
@@ -247,9 +253,9 @@ export function InternshipsPage() {
             <Info size={18} aria-hidden="true" />
             <p>
               <strong>Track availability note:</strong> The current brochure covers cybersecurity,
-              cloud computing, data analytics, digital marketing, AI/ML, web development, HR, and
-              emerging domains. Website development services themselves are handled separately by
-              LeadHut rather than marketed as a DigitalEarn service.
+              cloud computing, data analytics, digital marketing, AI/ML, GRC, web development, HR,
+              and emerging domains. Website development services themselves are handled separately
+              by LeadHut rather than marketed as a DigitalEarn service.
             </p>
           </div>
         </div>

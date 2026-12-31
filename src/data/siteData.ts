@@ -657,6 +657,12 @@ const DEFAULT_INTERNSHIP_DOMAINS: readonly {
     icon: 'megaphone',
     description: 'Practical assignments, project work, guidance and portfolio development.',
   },
+  {
+    title: 'GRC (Governance, Risk & Compliance)',
+    icon: 'lock',
+    description:
+      'Practice risk assessments, compliance reviews, policy documentation and audit evidence.',
+  },
 ];
 
 const DEFAULT_INTERNSHIP_STEPS: readonly { number: number; title: string; description: string }[] = [
